@@ -1,0 +1,18 @@
+# Install PyTorch with CUDA matching your GPU first, e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu126
+# Tested locally with: torch==2.14.1+cu126 on NVIDIA RTX 3070 8GB.
+
+transformers>=5.27.0
+accelerate>=1.16.0
+bitsandbytes>=0.51.0
+huggingface-hub>=0.28.0
+safetensors>=0.8.0
+tokenizers>=0.23.0
+pyarrow>=20.0.0
+numpy>=2.0.0
+scipy>=1.15.0
+scikit-learn>=1.7.0
+pillow>=11.0.0
+matplotlib>=3.10.0
+tqdm>=4.67.0
+pytest>=8.0.0

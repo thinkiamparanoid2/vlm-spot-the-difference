@@ -1,0 +1,170 @@
+{
+  "B0": {
+    "n": 400,
+    "accuracy": 48.5,
+    "ci95": [
+      43.5,
+      53.51
+    ],
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_domain_accuracy": {
+      "aerial": 44.78,
+      "industrial": 57.32,
+      "natural": 59.6,
+      "synthetic": 27.0
+    },
+    "per_category_accuracy": {
+      "action": 81.25,
+      "attribute": 25.0,
+      "emotion": 75.0,
+      "existence": 38.89,
+      "quality": 75.0,
+      "quantity": 55.17,
+      "spatial": 38.89,
+      "state": 50.0,
+      "temporal": 50.0,
+      "viewpoint": 31.43
+    }
+  },
+  "B1_pixel_roi": {
+    "n": 400,
+    "accuracy": 51.25,
+    "ci95": [
+      46.5,
+      56.01
+    ],
+    "intervened_roi_pct": 100.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_domain_accuracy": {
+      "aerial": 44.78,
+      "industrial": 58.54,
+      "natural": 58.28,
+      "synthetic": 39.0
+    },
+    "per_category_accuracy": {
+      "action": 81.25,
+      "attribute": 37.5,
+      "emotion": 68.75,
+      "existence": 45.83,
+      "quality": 62.5,
+      "quantity": 56.55,
+      "spatial": 33.33,
+      "state": 62.5,
+      "temporal": 50.0,
+      "viewpoint": 40.0
+    }
+  },
+  "B1_pixel_roi_gated": {
+    "n": 400,
+    "accuracy": 49.0,
+    "ci95": [
+      44.25,
+      54.0
+    ],
+    "intervened_roi_pct": 44.75,
+    "intervened_lowlevel_pct": 0.0,
+    "per_domain_accuracy": {
+      "aerial": 49.25,
+      "industrial": 56.1,
+      "natural": 59.6,
+      "synthetic": 27.0
+    },
+    "per_category_accuracy": {
+      "action": 75.0,
+      "attribute": 28.12,
+      "emotion": 75.0,
+      "existence": 40.28,
+      "quality": 68.75,
+      "quantity": 57.93,
+      "spatial": 33.33,
+      "state": 56.25,
+      "temporal": 50.0,
+      "viewpoint": 28.57
+    }
+  },
+  "B2_early_vit_roi": {
+    "n": 400,
+    "accuracy": 52.75,
+    "ci95": [
+      48.0,
+      57.75
+    ],
+    "intervened_roi_pct": 52.75,
+    "intervened_lowlevel_pct": 0.0,
+    "per_domain_accuracy": {
+      "aerial": 43.28,
+      "industrial": 54.88,
+      "natural": 61.59,
+      "synthetic": 44.0
+    },
+    "per_category_accuracy": {
+      "action": 87.5,
+      "attribute": 43.75,
+      "emotion": 68.75,
+      "existence": 51.39,
+      "quality": 68.75,
+      "quantity": 52.41,
+      "spatial": 50.0,
+      "state": 56.25,
+      "temporal": 50.0,
+      "viewpoint": 37.14
+    }
+  },
+  "B_text": {
+    "n": 400,
+    "accuracy": 40.75,
+    "ci95": [
+      36.0,
+      45.75
+    ],
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_domain_accuracy": {
+      "aerial": 43.28,
+      "industrial": 45.12,
+      "natural": 50.33,
+      "synthetic": 21.0
+    },
+    "per_category_accuracy": {
+      "action": 37.5,
+      "attribute": 18.75,
+      "emotion": 43.75,
+      "existence": 38.89,
+      "quality": 81.25,
+      "quantity": 45.52,
+      "spatial": 30.56,
+      "state": 43.75,
+      "temporal": 43.75,
+      "viewpoint": 34.29
+    }
+  },
+  "DeltaGate_v2": {
+    "n": 400,
+    "accuracy": 52.5,
+    "ci95": [
+      47.75,
+      57.5
+    ],
+    "intervened_roi_pct": 52.75,
+    "intervened_lowlevel_pct": 1.75,
+    "per_domain_accuracy": {
+      "aerial": 41.79,
+      "industrial": 54.88,
+      "natural": 61.59,
+      "synthetic": 44.0
+    },
+    "per_category_accuracy": {
+      "action": 87.5,
+      "attribute": 43.75,
+      "emotion": 68.75,
+      "existence": 51.39,
+      "quality": 68.75,
+      "quantity": 51.72,
+      "spatial": 50.0,
+      "state": 56.25,
+      "temporal": 50.0,
+      "viewpoint": 37.14
+    }
+  }
+}

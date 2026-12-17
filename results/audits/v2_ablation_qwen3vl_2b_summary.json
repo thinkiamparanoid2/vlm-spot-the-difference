@@ -1,0 +1,650 @@
+{
+  "jitter_changed::B0": {
+    "n": 90,
+    "accuracy": 60.0,
+    "ci95_pair_clustered": [
+      50.0,
+      70.33
+    ],
+    "semantic_micro": 60.0,
+    "low_level_micro": null,
+    "semantic_cat_macro": 60.0,
+    "low_level_cat_macro": null,
+    "picked_no_diff_pct": 7.78,
+    "invalid_pct": 1.11,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 53.33,
+      "change of color (regional)": 86.67,
+      "change of motion": 73.33,
+      "change of position": 33.33,
+      "ocr": 73.33,
+      "substitution and size": 40.0
+    }
+  },
+  "jitter_changed::B1_pixel_roi_gated": {
+    "n": 90,
+    "accuracy": 61.11,
+    "ci95_pair_clustered": [
+      51.14,
+      71.59
+    ],
+    "semantic_micro": 61.11,
+    "low_level_micro": null,
+    "semantic_cat_macro": 61.11,
+    "low_level_cat_macro": null,
+    "picked_no_diff_pct": 6.67,
+    "invalid_pct": 1.11,
+    "intervened_roi_pct": 42.22,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 53.33,
+      "change of color (regional)": 86.67,
+      "change of motion": 73.33,
+      "change of position": 33.33,
+      "ocr": 80.0,
+      "substitution and size": 40.0
+    }
+  },
+  "jitter_changed::B2_early_vit_roi": {
+    "n": 90,
+    "accuracy": 62.22,
+    "ci95_pair_clustered": [
+      52.81,
+      72.53
+    ],
+    "semantic_micro": 62.22,
+    "low_level_micro": null,
+    "semantic_cat_macro": 62.22,
+    "low_level_cat_macro": null,
+    "picked_no_diff_pct": 6.67,
+    "invalid_pct": 3.33,
+    "intervened_roi_pct": 64.44,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 60.0,
+      "change of color (regional)": 80.0,
+      "change of motion": 73.33,
+      "change of position": 40.0,
+      "ocr": 73.33,
+      "substitution and size": 46.67
+    }
+  },
+  "jitter_changed::B3b_visual_diff_card": {
+    "n": 90,
+    "accuracy": 60.0,
+    "ci95_pair_clustered": [
+      50.0,
+      70.33
+    ],
+    "semantic_micro": 60.0,
+    "low_level_micro": null,
+    "semantic_cat_macro": 60.0,
+    "low_level_cat_macro": null,
+    "picked_no_diff_pct": 7.78,
+    "invalid_pct": 1.11,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 53.33,
+      "change of color (regional)": 86.67,
+      "change of motion": 73.33,
+      "change of position": 33.33,
+      "ocr": 73.33,
+      "substitution and size": 40.0
+    }
+  },
+  "jitter_changed::DeltaGate_v2": {
+    "n": 90,
+    "accuracy": 62.22,
+    "ci95_pair_clustered": [
+      52.81,
+      72.53
+    ],
+    "semantic_micro": 62.22,
+    "low_level_micro": null,
+    "semantic_cat_macro": 62.22,
+    "low_level_cat_macro": null,
+    "picked_no_diff_pct": 6.67,
+    "invalid_pct": 3.33,
+    "intervened_roi_pct": 64.44,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 60.0,
+      "change of color (regional)": 80.0,
+      "change of motion": 73.33,
+      "change of position": 40.0,
+      "ocr": 73.33,
+      "substitution and size": 46.67
+    }
+  },
+  "jitter_changed::DeltaGate_v2_SymGate": {
+    "n": 90,
+    "accuracy": 62.22,
+    "ci95_pair_clustered": [
+      52.81,
+      72.53
+    ],
+    "semantic_micro": 62.22,
+    "low_level_micro": null,
+    "semantic_cat_macro": 62.22,
+    "low_level_cat_macro": null,
+    "picked_no_diff_pct": 6.67,
+    "invalid_pct": 3.33,
+    "intervened_roi_pct": 64.44,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 60.0,
+      "change of color (regional)": 80.0,
+      "change of motion": 73.33,
+      "change of position": 40.0,
+      "ocr": 73.33,
+      "substitution and size": 46.67
+    }
+  },
+  "jitter_negative::B0": {
+    "n": 150,
+    "accuracy": 58.67,
+    "ci95_pair_clustered": [
+      50.67,
+      66.67
+    ],
+    "semantic_micro": 46.67,
+    "low_level_micro": 76.67,
+    "semantic_cat_macro": 46.67,
+    "low_level_cat_macro": 76.66,
+    "picked_no_diff_pct": 58.67,
+    "invalid_pct": 0.67,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 13.33,
+      "change of color (regional)": 80.0,
+      "change of color (whole image)": 93.33,
+      "change of motion": 33.33,
+      "change of noise / resolution": 93.33,
+      "change of position": 46.67,
+      "change of texture": 46.67,
+      "illumination": 73.33,
+      "ocr": 80.0,
+      "substitution and size": 26.67
+    }
+  },
+  "jitter_negative::B1_pixel_roi_gated": {
+    "n": 150,
+    "accuracy": 58.67,
+    "ci95_pair_clustered": [
+      50.67,
+      66.67
+    ],
+    "semantic_micro": 46.67,
+    "low_level_micro": 76.67,
+    "semantic_cat_macro": 46.67,
+    "low_level_cat_macro": 76.66,
+    "picked_no_diff_pct": 58.67,
+    "invalid_pct": 0.67,
+    "intervened_roi_pct": 2.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 13.33,
+      "change of color (regional)": 80.0,
+      "change of color (whole image)": 93.33,
+      "change of motion": 33.33,
+      "change of noise / resolution": 93.33,
+      "change of position": 46.67,
+      "change of texture": 46.67,
+      "illumination": 73.33,
+      "ocr": 80.0,
+      "substitution and size": 26.67
+    }
+  },
+  "jitter_negative::B2_early_vit_roi": {
+    "n": 150,
+    "accuracy": 57.33,
+    "ci95_pair_clustered": [
+      49.34,
+      65.1
+    ],
+    "semantic_micro": 44.44,
+    "low_level_micro": 76.67,
+    "semantic_cat_macro": 44.44,
+    "low_level_cat_macro": 76.66,
+    "picked_no_diff_pct": 57.33,
+    "invalid_pct": 0.67,
+    "intervened_roi_pct": 5.33,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 13.33,
+      "change of color (regional)": 80.0,
+      "change of color (whole image)": 93.33,
+      "change of motion": 33.33,
+      "change of noise / resolution": 93.33,
+      "change of position": 33.33,
+      "change of texture": 46.67,
+      "illumination": 73.33,
+      "ocr": 80.0,
+      "substitution and size": 26.67
+    }
+  },
+  "jitter_negative::B3b_visual_diff_card": {
+    "n": 150,
+    "accuracy": 58.67,
+    "ci95_pair_clustered": [
+      50.67,
+      66.67
+    ],
+    "semantic_micro": 46.67,
+    "low_level_micro": 76.67,
+    "semantic_cat_macro": 46.67,
+    "low_level_cat_macro": 76.66,
+    "picked_no_diff_pct": 58.67,
+    "invalid_pct": 0.67,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 13.33,
+      "change of color (regional)": 80.0,
+      "change of color (whole image)": 93.33,
+      "change of motion": 33.33,
+      "change of noise / resolution": 93.33,
+      "change of position": 46.67,
+      "change of texture": 46.67,
+      "illumination": 73.33,
+      "ocr": 80.0,
+      "substitution and size": 26.67
+    }
+  },
+  "jitter_negative::DeltaGate_v2": {
+    "n": 150,
+    "accuracy": 57.33,
+    "ci95_pair_clustered": [
+      49.34,
+      65.1
+    ],
+    "semantic_micro": 44.44,
+    "low_level_micro": 76.67,
+    "semantic_cat_macro": 44.44,
+    "low_level_cat_macro": 76.66,
+    "picked_no_diff_pct": 57.33,
+    "invalid_pct": 0.67,
+    "intervened_roi_pct": 5.33,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 13.33,
+      "change of color (regional)": 80.0,
+      "change of color (whole image)": 93.33,
+      "change of motion": 33.33,
+      "change of noise / resolution": 93.33,
+      "change of position": 33.33,
+      "change of texture": 46.67,
+      "illumination": 73.33,
+      "ocr": 80.0,
+      "substitution and size": 26.67
+    }
+  },
+  "jitter_negative::DeltaGate_v2_SymGate": {
+    "n": 150,
+    "accuracy": 75.33,
+    "ci95_pair_clustered": [
+      68.18,
+      82.12
+    ],
+    "semantic_micro": 65.56,
+    "low_level_micro": 90.0,
+    "semantic_cat_macro": 65.56,
+    "low_level_cat_macro": 90.0,
+    "picked_no_diff_pct": 75.33,
+    "invalid_pct": 0.67,
+    "intervened_roi_pct": 5.33,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 13.33,
+      "change of color (regional)": 86.67,
+      "change of color (whole image)": 100.0,
+      "change of motion": 60.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 66.67,
+      "change of texture": 73.33,
+      "illumination": 86.67,
+      "ocr": 100.0,
+      "substitution and size": 66.67
+    }
+  },
+  "true_negative::B0": {
+    "n": 150,
+    "accuracy": 68.67,
+    "ci95_pair_clustered": [
+      61.22,
+      76.0
+    ],
+    "semantic_micro": 57.78,
+    "low_level_micro": 85.0,
+    "semantic_cat_macro": 57.78,
+    "low_level_cat_macro": 85.0,
+    "picked_no_diff_pct": 68.67,
+    "invalid_pct": 1.33,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 33.33,
+      "change of color (regional)": 86.67,
+      "change of color (whole image)": 93.33,
+      "change of motion": 26.67,
+      "change of noise / resolution": 100.0,
+      "change of position": 73.33,
+      "change of texture": 66.67,
+      "illumination": 80.0,
+      "ocr": 93.33,
+      "substitution and size": 33.33
+    }
+  },
+  "true_negative::B1_pixel_roi_gated": {
+    "n": 150,
+    "accuracy": 68.67,
+    "ci95_pair_clustered": [
+      61.22,
+      76.0
+    ],
+    "semantic_micro": 57.78,
+    "low_level_micro": 85.0,
+    "semantic_cat_macro": 57.78,
+    "low_level_cat_macro": 85.0,
+    "picked_no_diff_pct": 68.67,
+    "invalid_pct": 1.33,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 33.33,
+      "change of color (regional)": 86.67,
+      "change of color (whole image)": 93.33,
+      "change of motion": 26.67,
+      "change of noise / resolution": 100.0,
+      "change of position": 73.33,
+      "change of texture": 66.67,
+      "illumination": 80.0,
+      "ocr": 93.33,
+      "substitution and size": 33.33
+    }
+  },
+  "true_negative::B2_early_vit_roi": {
+    "n": 150,
+    "accuracy": 68.67,
+    "ci95_pair_clustered": [
+      61.22,
+      76.0
+    ],
+    "semantic_micro": 57.78,
+    "low_level_micro": 85.0,
+    "semantic_cat_macro": 57.78,
+    "low_level_cat_macro": 85.0,
+    "picked_no_diff_pct": 68.67,
+    "invalid_pct": 1.33,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 33.33,
+      "change of color (regional)": 86.67,
+      "change of color (whole image)": 93.33,
+      "change of motion": 26.67,
+      "change of noise / resolution": 100.0,
+      "change of position": 73.33,
+      "change of texture": 66.67,
+      "illumination": 80.0,
+      "ocr": 93.33,
+      "substitution and size": 33.33
+    }
+  },
+  "true_negative::B3b_visual_diff_card": {
+    "n": 150,
+    "accuracy": 68.67,
+    "ci95_pair_clustered": [
+      61.22,
+      76.0
+    ],
+    "semantic_micro": 57.78,
+    "low_level_micro": 85.0,
+    "semantic_cat_macro": 57.78,
+    "low_level_cat_macro": 85.0,
+    "picked_no_diff_pct": 68.67,
+    "invalid_pct": 1.33,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 33.33,
+      "change of color (regional)": 86.67,
+      "change of color (whole image)": 93.33,
+      "change of motion": 26.67,
+      "change of noise / resolution": 100.0,
+      "change of position": 73.33,
+      "change of texture": 66.67,
+      "illumination": 80.0,
+      "ocr": 93.33,
+      "substitution and size": 33.33
+    }
+  },
+  "true_negative::DeltaGate_v2": {
+    "n": 150,
+    "accuracy": 68.67,
+    "ci95_pair_clustered": [
+      61.22,
+      76.0
+    ],
+    "semantic_micro": 57.78,
+    "low_level_micro": 85.0,
+    "semantic_cat_macro": 57.78,
+    "low_level_cat_macro": 85.0,
+    "picked_no_diff_pct": 68.67,
+    "invalid_pct": 1.33,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 33.33,
+      "change of color (regional)": 86.67,
+      "change of color (whole image)": 93.33,
+      "change of motion": 26.67,
+      "change of noise / resolution": 100.0,
+      "change of position": 73.33,
+      "change of texture": 66.67,
+      "illumination": 80.0,
+      "ocr": 93.33,
+      "substitution and size": 33.33
+    }
+  },
+  "true_negative::DeltaGate_v2_SymGate": {
+    "n": 150,
+    "accuracy": 89.33,
+    "ci95_pair_clustered": [
+      84.21,
+      94.08
+    ],
+    "semantic_micro": 83.33,
+    "low_level_micro": 98.33,
+    "semantic_cat_macro": 83.33,
+    "low_level_cat_macro": 98.33,
+    "picked_no_diff_pct": 89.33,
+    "invalid_pct": 1.33,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 60.0,
+      "change of color (regional)": 93.33,
+      "change of color (whole image)": 100.0,
+      "change of motion": 73.33,
+      "change of noise / resolution": 100.0,
+      "change of position": 93.33,
+      "change of texture": 93.33,
+      "illumination": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 80.0
+    }
+  },
+  "vdiff_official::B0": {
+    "n": 500,
+    "accuracy": 45.4,
+    "ci95_pair_clustered": [
+      40.77,
+      50.0
+    ],
+    "semantic_micro": 60.0,
+    "low_level_micro": 23.5,
+    "semantic_cat_macro": 60.0,
+    "low_level_cat_macro": 23.5,
+    "picked_no_diff_pct": 25.6,
+    "invalid_pct": 1.4,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 38.0,
+      "change of color (regional)": 74.0,
+      "change of color (whole image)": 14.0,
+      "change of motion": 74.0,
+      "change of noise / resolution": 22.0,
+      "change of position": 48.0,
+      "change of texture": 8.0,
+      "illumination": 50.0,
+      "ocr": 60.0,
+      "substitution and size": 66.0
+    }
+  },
+  "vdiff_official::B1_pixel_roi_gated": {
+    "n": 500,
+    "accuracy": 44.2,
+    "ci95_pair_clustered": [
+      39.67,
+      48.96
+    ],
+    "semantic_micro": 58.33,
+    "low_level_micro": 23.0,
+    "semantic_cat_macro": 58.33,
+    "low_level_cat_macro": 23.0,
+    "picked_no_diff_pct": 25.8,
+    "invalid_pct": 1.4,
+    "intervened_roi_pct": 30.2,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 38.0,
+      "change of color (regional)": 74.0,
+      "change of color (whole image)": 14.0,
+      "change of motion": 66.0,
+      "change of noise / resolution": 22.0,
+      "change of position": 48.0,
+      "change of texture": 8.0,
+      "illumination": 48.0,
+      "ocr": 60.0,
+      "substitution and size": 64.0
+    }
+  },
+  "vdiff_official::B2_early_vit_roi": {
+    "n": 500,
+    "accuracy": 49.6,
+    "ci95_pair_clustered": [
+      44.73,
+      54.25
+    ],
+    "semantic_micro": 65.33,
+    "low_level_micro": 26.0,
+    "semantic_cat_macro": 65.33,
+    "low_level_cat_macro": 26.0,
+    "picked_no_diff_pct": 23.0,
+    "invalid_pct": 0.8,
+    "intervened_roi_pct": 52.2,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 44.0,
+      "change of color (regional)": 78.0,
+      "change of color (whole image)": 16.0,
+      "change of motion": 72.0,
+      "change of noise / resolution": 22.0,
+      "change of position": 52.0,
+      "change of texture": 16.0,
+      "illumination": 50.0,
+      "ocr": 68.0,
+      "substitution and size": 78.0
+    }
+  },
+  "vdiff_official::B3b_visual_diff_card": {
+    "n": 500,
+    "accuracy": 52.0,
+    "ci95_pair_clustered": [
+      47.3,
+      56.52
+    ],
+    "semantic_micro": 60.33,
+    "low_level_micro": 39.5,
+    "semantic_cat_macro": 60.33,
+    "low_level_cat_macro": 39.5,
+    "picked_no_diff_pct": 10.8,
+    "invalid_pct": 1.6,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 27.4,
+    "per_category_accuracy": {
+      "appear / disappear": 40.0,
+      "change of color (regional)": 74.0,
+      "change of color (whole image)": 42.0,
+      "change of motion": 74.0,
+      "change of noise / resolution": 52.0,
+      "change of position": 48.0,
+      "change of texture": 14.0,
+      "illumination": 50.0,
+      "ocr": 60.0,
+      "substitution and size": 66.0
+    }
+  },
+  "vdiff_official::DeltaGate_v2": {
+    "n": 500,
+    "accuracy": 68.4,
+    "ci95_pair_clustered": [
+      63.82,
+      72.93
+    ],
+    "semantic_micro": 65.33,
+    "low_level_micro": 73.0,
+    "semantic_cat_macro": 65.33,
+    "low_level_cat_macro": 73.0,
+    "picked_no_diff_pct": 5.0,
+    "invalid_pct": 0.8,
+    "intervened_roi_pct": 52.2,
+    "intervened_lowlevel_pct": 27.4,
+    "per_category_accuracy": {
+      "appear / disappear": 44.0,
+      "change of color (regional)": 78.0,
+      "change of color (whole image)": 54.0,
+      "change of motion": 72.0,
+      "change of noise / resolution": 82.0,
+      "change of position": 52.0,
+      "change of texture": 78.0,
+      "illumination": 78.0,
+      "ocr": 68.0,
+      "substitution and size": 78.0
+    }
+  },
+  "vdiff_official::DeltaGate_v2_SymGate": {
+    "n": 500,
+    "accuracy": 68.4,
+    "ci95_pair_clustered": [
+      63.82,
+      72.93
+    ],
+    "semantic_micro": 65.33,
+    "low_level_micro": 73.0,
+    "semantic_cat_macro": 65.33,
+    "low_level_cat_macro": 73.0,
+    "picked_no_diff_pct": 5.0,
+    "invalid_pct": 0.8,
+    "intervened_roi_pct": 52.2,
+    "intervened_lowlevel_pct": 27.4,
+    "per_category_accuracy": {
+      "appear / disappear": 44.0,
+      "change of color (regional)": 78.0,
+      "change of color (whole image)": 54.0,
+      "change of motion": 72.0,
+      "change of noise / resolution": 82.0,
+      "change of position": 52.0,
+      "change of texture": 78.0,
+      "illumination": 78.0,
+      "ocr": 68.0,
+      "substitution and size": 78.0
+    }
+  }
+}

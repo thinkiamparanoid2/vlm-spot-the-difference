@@ -1,0 +1,140 @@
+{
+  "exp_name": "qwen2b_T3_EarlyBypass_LoRA",
+  "family": "qwen3vl",
+  "arch": "early_bypass",
+  "split_version": "v2_perceptual_scene_disjoint",
+  "param_counts": {
+    "lora_params": 6422528,
+    "adapter_params": 5128962,
+    "total_trainable": 11551490
+  },
+  "best_val_checkpoint_meta": {
+    "epoch": 3,
+    "train_loss": 0.9631,
+    "train_acc": 96.1,
+    "val_changed_acc": 88.72,
+    "val_semantic_acc": 85.0,
+    "val_lowlevel_acc": 94.34,
+    "val_neg_acc": 97.73,
+    "val_balanced_acc": 93.22,
+    "elapsed_min": 23.12,
+    "gate_local_tanh": 0.24057,
+    "gate_global_tanh": 0.25345
+  },
+  "train_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.7331,
+      "train_acc": 70.18,
+      "val_changed_acc": 86.09,
+      "val_semantic_acc": 80.0,
+      "val_lowlevel_acc": 95.28,
+      "val_neg_acc": 92.05,
+      "val_balanced_acc": 89.07,
+      "elapsed_min": 23.18,
+      "gate_local_tanh": 0.24163,
+      "gate_global_tanh": 0.25138
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.1533,
+      "train_acc": 88.38,
+      "val_changed_acc": 89.1,
+      "val_semantic_acc": 85.62,
+      "val_lowlevel_acc": 94.34,
+      "val_neg_acc": 95.45,
+      "val_balanced_acc": 92.28,
+      "elapsed_min": 23.33,
+      "gate_local_tanh": 0.24042,
+      "gate_global_tanh": 0.25326
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.9631,
+      "train_acc": 96.1,
+      "val_changed_acc": 88.72,
+      "val_semantic_acc": 85.0,
+      "val_lowlevel_acc": 94.34,
+      "val_neg_acc": 97.73,
+      "val_balanced_acc": 93.22,
+      "elapsed_min": 23.12,
+      "gate_local_tanh": 0.24057,
+      "gate_global_tanh": 0.25345
+    }
+  ],
+  "locked_evaluation": {
+    "qwen2b_T3_EarlyBypass_LoRA": {
+      "vdiff_test_all": 88.02,
+      "vdiff_test_semantic": 83.33,
+      "vdiff_test_lowlevel": 95.43,
+      "vdiff_test_per_category": {
+        "appear / disappear": 64.41,
+        "change of color (regional)": 93.75,
+        "change of color (whole image)": 100.0,
+        "change of motion": 97.37,
+        "change of noise / resolution": 100.0,
+        "change of position": 76.09,
+        "change of texture": 92.31,
+        "illumination": 91.38,
+        "ocr": 87.69,
+        "substitution and size": 85.71
+      },
+      "true_neg_spec": 100.0,
+      "indist_jitter_neg_spec": 98.33,
+      "ood_geom_webp_neg_spec": 93.33,
+      "ood_sensor_iso_neg_spec": 81.67,
+      "ood_neg_mean_spec": 87.5,
+      "balanced_acc_vs_ood_neg": 87.76,
+      "ood_geom_webp_changed_acc": 89.29,
+      "subtlebench_all_400_acc": 55.75,
+      "subtlebench_all_400_ci95": [
+        50.99,
+        60.25
+      ],
+      "subtlebench_per_domain": {
+        "aerial": 70.15,
+        "industrial": 62.2,
+        "natural": 56.95,
+        "synthetic": 39.0
+      },
+      "mean_latency_ms": 414.8
+    },
+    "qwen2b_T3_EarlyBypass_LoRA_Plus_EarlyROI": {
+      "vdiff_test_all": 90.37,
+      "vdiff_test_semantic": 87.5,
+      "vdiff_test_lowlevel": 94.92,
+      "vdiff_test_per_category": {
+        "appear / disappear": 79.66,
+        "change of color (regional)": 93.75,
+        "change of color (whole image)": 100.0,
+        "change of motion": 97.37,
+        "change of noise / resolution": 100.0,
+        "change of position": 84.78,
+        "change of texture": 90.38,
+        "illumination": 91.38,
+        "ocr": 84.62,
+        "substitution and size": 89.29
+      },
+      "true_neg_spec": 100.0,
+      "indist_jitter_neg_spec": 98.33,
+      "ood_geom_webp_neg_spec": 90.83,
+      "ood_sensor_iso_neg_spec": 80.83,
+      "ood_neg_mean_spec": 85.83,
+      "balanced_acc_vs_ood_neg": 88.1,
+      "ood_geom_webp_changed_acc": 89.29,
+      "subtlebench_all_400_acc": 58.0,
+      "subtlebench_all_400_ci95": [
+        53.0,
+        62.75
+      ],
+      "subtlebench_per_domain": {
+        "aerial": 70.15,
+        "industrial": 64.63,
+        "natural": 58.28,
+        "synthetic": 44.0
+      },
+      "mean_latency_ms": 460.9
+    }
+  },
+  "total_wall_minutes": 99.56
+}

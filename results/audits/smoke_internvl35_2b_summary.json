@@ -1,0 +1,758 @@
+{
+  "jitter_changed::B0": {
+    "n": 6,
+    "accuracy": 50.0,
+    "ci95_pair_clustered": [
+      16.67,
+      83.33
+    ],
+    "semantic_micro": 50.0,
+    "low_level_micro": null,
+    "semantic_cat_macro": 50.0,
+    "low_level_cat_macro": null,
+    "picked_no_diff_pct": 0.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 0.0,
+      "change of color (regional)": 0.0,
+      "change of motion": 100.0,
+      "change of position": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "jitter_changed::B1_pixel_roi_gated": {
+    "n": 6,
+    "accuracy": 50.0,
+    "ci95_pair_clustered": [
+      16.67,
+      83.33
+    ],
+    "semantic_micro": 50.0,
+    "low_level_micro": null,
+    "semantic_cat_macro": 50.0,
+    "low_level_cat_macro": null,
+    "picked_no_diff_pct": 0.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 33.33,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 0.0,
+      "change of color (regional)": 0.0,
+      "change of motion": 100.0,
+      "change of position": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "jitter_changed::B2_early_vit_roi": {
+    "n": 6,
+    "accuracy": 50.0,
+    "ci95_pair_clustered": [
+      16.67,
+      83.33
+    ],
+    "semantic_micro": 50.0,
+    "low_level_micro": null,
+    "semantic_cat_macro": 50.0,
+    "low_level_cat_macro": null,
+    "picked_no_diff_pct": 0.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 33.33,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 0.0,
+      "change of color (regional)": 0.0,
+      "change of motion": 100.0,
+      "change of position": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "jitter_changed::B3a_patch1to1_only": {
+    "n": 6,
+    "accuracy": 50.0,
+    "ci95_pair_clustered": [
+      16.67,
+      83.33
+    ],
+    "semantic_micro": 50.0,
+    "low_level_micro": null,
+    "semantic_cat_macro": 50.0,
+    "low_level_cat_macro": null,
+    "picked_no_diff_pct": 0.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 0.0,
+      "change of color (regional)": 0.0,
+      "change of motion": 100.0,
+      "change of position": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "jitter_changed::B3b_visual_diff_card": {
+    "n": 6,
+    "accuracy": 50.0,
+    "ci95_pair_clustered": [
+      16.67,
+      83.33
+    ],
+    "semantic_micro": 50.0,
+    "low_level_micro": null,
+    "semantic_cat_macro": 50.0,
+    "low_level_cat_macro": null,
+    "picked_no_diff_pct": 0.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 0.0,
+      "change of color (regional)": 0.0,
+      "change of motion": 100.0,
+      "change of position": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "jitter_changed::DeltaGate_v2": {
+    "n": 6,
+    "accuracy": 50.0,
+    "ci95_pair_clustered": [
+      16.67,
+      83.33
+    ],
+    "semantic_micro": 50.0,
+    "low_level_micro": null,
+    "semantic_cat_macro": 50.0,
+    "low_level_cat_macro": null,
+    "picked_no_diff_pct": 0.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 33.33,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 0.0,
+      "change of color (regional)": 0.0,
+      "change of motion": 100.0,
+      "change of position": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "jitter_changed::DeltaGate_v2_SymGate": {
+    "n": 6,
+    "accuracy": 50.0,
+    "ci95_pair_clustered": [
+      16.67,
+      83.33
+    ],
+    "semantic_micro": 50.0,
+    "low_level_micro": null,
+    "semantic_cat_macro": 50.0,
+    "low_level_cat_macro": null,
+    "picked_no_diff_pct": 0.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 33.33,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 0.0,
+      "change of color (regional)": 0.0,
+      "change of motion": 100.0,
+      "change of position": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "jitter_negative::B0": {
+    "n": 10,
+    "accuracy": 80.0,
+    "ci95_pair_clustered": [
+      50.0,
+      100.0
+    ],
+    "semantic_micro": 83.33,
+    "low_level_micro": 75.0,
+    "semantic_cat_macro": 83.33,
+    "low_level_cat_macro": 75.0,
+    "picked_no_diff_pct": 80.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 100.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 100.0,
+      "change of motion": 100.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 0.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "jitter_negative::B1_pixel_roi_gated": {
+    "n": 10,
+    "accuracy": 80.0,
+    "ci95_pair_clustered": [
+      50.0,
+      100.0
+    ],
+    "semantic_micro": 83.33,
+    "low_level_micro": 75.0,
+    "semantic_cat_macro": 83.33,
+    "low_level_cat_macro": 75.0,
+    "picked_no_diff_pct": 80.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 100.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 100.0,
+      "change of motion": 100.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 0.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "jitter_negative::B2_early_vit_roi": {
+    "n": 10,
+    "accuracy": 70.0,
+    "ci95_pair_clustered": [
+      40.0,
+      100.0
+    ],
+    "semantic_micro": 66.67,
+    "low_level_micro": 75.0,
+    "semantic_cat_macro": 66.67,
+    "low_level_cat_macro": 75.0,
+    "picked_no_diff_pct": 70.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 10.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 100.0,
+      "change of color (regional)": 0.0,
+      "change of color (whole image)": 100.0,
+      "change of motion": 100.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 0.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "jitter_negative::B3a_patch1to1_only": {
+    "n": 10,
+    "accuracy": 80.0,
+    "ci95_pair_clustered": [
+      50.0,
+      100.0
+    ],
+    "semantic_micro": 83.33,
+    "low_level_micro": 75.0,
+    "semantic_cat_macro": 83.33,
+    "low_level_cat_macro": 75.0,
+    "picked_no_diff_pct": 80.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 100.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 100.0,
+      "change of motion": 100.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 0.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "jitter_negative::B3b_visual_diff_card": {
+    "n": 10,
+    "accuracy": 80.0,
+    "ci95_pair_clustered": [
+      50.0,
+      100.0
+    ],
+    "semantic_micro": 83.33,
+    "low_level_micro": 75.0,
+    "semantic_cat_macro": 83.33,
+    "low_level_cat_macro": 75.0,
+    "picked_no_diff_pct": 80.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 100.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 100.0,
+      "change of motion": 100.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 0.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "jitter_negative::DeltaGate_v2": {
+    "n": 10,
+    "accuracy": 70.0,
+    "ci95_pair_clustered": [
+      40.0,
+      100.0
+    ],
+    "semantic_micro": 66.67,
+    "low_level_micro": 75.0,
+    "semantic_cat_macro": 66.67,
+    "low_level_cat_macro": 75.0,
+    "picked_no_diff_pct": 70.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 10.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 100.0,
+      "change of color (regional)": 0.0,
+      "change of color (whole image)": 100.0,
+      "change of motion": 100.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 0.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "jitter_negative::DeltaGate_v2_SymGate": {
+    "n": 10,
+    "accuracy": 80.0,
+    "ci95_pair_clustered": [
+      50.0,
+      100.0
+    ],
+    "semantic_micro": 83.33,
+    "low_level_micro": 75.0,
+    "semantic_cat_macro": 83.33,
+    "low_level_cat_macro": 75.0,
+    "picked_no_diff_pct": 80.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 10.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 100.0,
+      "change of color (regional)": 0.0,
+      "change of color (whole image)": 100.0,
+      "change of motion": 100.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 0.0,
+      "ocr": 100.0,
+      "substitution and size": 100.0
+    }
+  },
+  "true_negative::B0": {
+    "n": 10,
+    "accuracy": 90.0,
+    "ci95_pair_clustered": [
+      70.0,
+      100.0
+    ],
+    "semantic_micro": 83.33,
+    "low_level_micro": 100.0,
+    "semantic_cat_macro": 83.33,
+    "low_level_cat_macro": 100.0,
+    "picked_no_diff_pct": 90.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 100.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 100.0,
+      "change of motion": 100.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "true_negative::B1_pixel_roi_gated": {
+    "n": 10,
+    "accuracy": 90.0,
+    "ci95_pair_clustered": [
+      70.0,
+      100.0
+    ],
+    "semantic_micro": 83.33,
+    "low_level_micro": 100.0,
+    "semantic_cat_macro": 83.33,
+    "low_level_cat_macro": 100.0,
+    "picked_no_diff_pct": 90.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 100.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 100.0,
+      "change of motion": 100.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "true_negative::B2_early_vit_roi": {
+    "n": 10,
+    "accuracy": 90.0,
+    "ci95_pair_clustered": [
+      70.0,
+      100.0
+    ],
+    "semantic_micro": 83.33,
+    "low_level_micro": 100.0,
+    "semantic_cat_macro": 83.33,
+    "low_level_cat_macro": 100.0,
+    "picked_no_diff_pct": 90.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 100.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 100.0,
+      "change of motion": 100.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "true_negative::B3a_patch1to1_only": {
+    "n": 10,
+    "accuracy": 90.0,
+    "ci95_pair_clustered": [
+      70.0,
+      100.0
+    ],
+    "semantic_micro": 83.33,
+    "low_level_micro": 100.0,
+    "semantic_cat_macro": 83.33,
+    "low_level_cat_macro": 100.0,
+    "picked_no_diff_pct": 90.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 100.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 100.0,
+      "change of motion": 100.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "true_negative::B3b_visual_diff_card": {
+    "n": 10,
+    "accuracy": 90.0,
+    "ci95_pair_clustered": [
+      70.0,
+      100.0
+    ],
+    "semantic_micro": 83.33,
+    "low_level_micro": 100.0,
+    "semantic_cat_macro": 83.33,
+    "low_level_cat_macro": 100.0,
+    "picked_no_diff_pct": 90.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 100.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 100.0,
+      "change of motion": 100.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "true_negative::DeltaGate_v2": {
+    "n": 10,
+    "accuracy": 90.0,
+    "ci95_pair_clustered": [
+      70.0,
+      100.0
+    ],
+    "semantic_micro": 83.33,
+    "low_level_micro": 100.0,
+    "semantic_cat_macro": 83.33,
+    "low_level_cat_macro": 100.0,
+    "picked_no_diff_pct": 90.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 100.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 100.0,
+      "change of motion": 100.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 0.0
+    }
+  },
+  "true_negative::DeltaGate_v2_SymGate": {
+    "n": 10,
+    "accuracy": 100.0,
+    "ci95_pair_clustered": [
+      100.0,
+      100.0
+    ],
+    "semantic_micro": 100.0,
+    "low_level_micro": 100.0,
+    "semantic_cat_macro": 100.0,
+    "low_level_cat_macro": 100.0,
+    "picked_no_diff_pct": 100.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 100.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 100.0,
+      "change of motion": 100.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 100.0
+    }
+  },
+  "vdiff_official::B0": {
+    "n": 10,
+    "accuracy": 50.0,
+    "ci95_pair_clustered": [
+      20.0,
+      80.0
+    ],
+    "semantic_micro": 66.67,
+    "low_level_micro": 25.0,
+    "semantic_cat_macro": 66.67,
+    "low_level_cat_macro": 25.0,
+    "picked_no_diff_pct": 30.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 0.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 0.0,
+      "change of motion": 0.0,
+      "change of noise / resolution": 0.0,
+      "change of position": 100.0,
+      "change of texture": 0.0,
+      "illumination": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 100.0
+    }
+  },
+  "vdiff_official::B1_pixel_roi_gated": {
+    "n": 10,
+    "accuracy": 50.0,
+    "ci95_pair_clustered": [
+      20.0,
+      80.0
+    ],
+    "semantic_micro": 66.67,
+    "low_level_micro": 25.0,
+    "semantic_cat_macro": 66.67,
+    "low_level_cat_macro": 25.0,
+    "picked_no_diff_pct": 30.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 30.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 0.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 0.0,
+      "change of motion": 0.0,
+      "change of noise / resolution": 0.0,
+      "change of position": 100.0,
+      "change of texture": 0.0,
+      "illumination": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 100.0
+    }
+  },
+  "vdiff_official::B2_early_vit_roi": {
+    "n": 10,
+    "accuracy": 50.0,
+    "ci95_pair_clustered": [
+      20.0,
+      80.0
+    ],
+    "semantic_micro": 66.67,
+    "low_level_micro": 25.0,
+    "semantic_cat_macro": 66.67,
+    "low_level_cat_macro": 25.0,
+    "picked_no_diff_pct": 30.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 60.0,
+    "intervened_lowlevel_pct": 0.0,
+    "per_category_accuracy": {
+      "appear / disappear": 0.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 0.0,
+      "change of motion": 0.0,
+      "change of noise / resolution": 0.0,
+      "change of position": 100.0,
+      "change of texture": 0.0,
+      "illumination": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 100.0
+    }
+  },
+  "vdiff_official::B3a_patch1to1_only": {
+    "n": 10,
+    "accuracy": 50.0,
+    "ci95_pair_clustered": [
+      20.0,
+      80.0
+    ],
+    "semantic_micro": 66.67,
+    "low_level_micro": 25.0,
+    "semantic_cat_macro": 66.67,
+    "low_level_cat_macro": 25.0,
+    "picked_no_diff_pct": 30.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 30.0,
+    "per_category_accuracy": {
+      "appear / disappear": 0.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 0.0,
+      "change of motion": 0.0,
+      "change of noise / resolution": 0.0,
+      "change of position": 100.0,
+      "change of texture": 0.0,
+      "illumination": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 100.0
+    }
+  },
+  "vdiff_official::B3b_visual_diff_card": {
+    "n": 10,
+    "accuracy": 60.0,
+    "ci95_pair_clustered": [
+      30.0,
+      90.0
+    ],
+    "semantic_micro": 66.67,
+    "low_level_micro": 50.0,
+    "semantic_cat_macro": 66.67,
+    "low_level_cat_macro": 50.0,
+    "picked_no_diff_pct": 20.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 0.0,
+    "intervened_lowlevel_pct": 30.0,
+    "per_category_accuracy": {
+      "appear / disappear": 0.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 0.0,
+      "change of motion": 0.0,
+      "change of noise / resolution": 0.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 100.0
+    }
+  },
+  "vdiff_official::DeltaGate_v2": {
+    "n": 10,
+    "accuracy": 70.0,
+    "ci95_pair_clustered": [
+      40.0,
+      90.0
+    ],
+    "semantic_micro": 66.67,
+    "low_level_micro": 75.0,
+    "semantic_cat_macro": 66.67,
+    "low_level_cat_macro": 75.0,
+    "picked_no_diff_pct": 0.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 60.0,
+    "intervened_lowlevel_pct": 30.0,
+    "per_category_accuracy": {
+      "appear / disappear": 0.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 0.0,
+      "change of motion": 0.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 100.0
+    }
+  },
+  "vdiff_official::DeltaGate_v2_SymGate": {
+    "n": 10,
+    "accuracy": 70.0,
+    "ci95_pair_clustered": [
+      40.0,
+      90.0
+    ],
+    "semantic_micro": 66.67,
+    "low_level_micro": 75.0,
+    "semantic_cat_macro": 66.67,
+    "low_level_cat_macro": 75.0,
+    "picked_no_diff_pct": 0.0,
+    "invalid_pct": 0.0,
+    "intervened_roi_pct": 60.0,
+    "intervened_lowlevel_pct": 30.0,
+    "per_category_accuracy": {
+      "appear / disappear": 0.0,
+      "change of color (regional)": 100.0,
+      "change of color (whole image)": 0.0,
+      "change of motion": 0.0,
+      "change of noise / resolution": 100.0,
+      "change of position": 100.0,
+      "change of texture": 100.0,
+      "illumination": 100.0,
+      "ocr": 100.0,
+      "substitution and size": 100.0
+    }
+  }
+}

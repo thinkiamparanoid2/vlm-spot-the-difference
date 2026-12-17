@@ -1,0 +1,96 @@
+{
+  "exp_name": "qwen2b_T1_LLM_LoRA_r32",
+  "family": "qwen3vl",
+  "arch": "lora_only",
+  "split_version": "v2_perceptual_scene_disjoint",
+  "param_counts": {
+    "lora_params": 12845056,
+    "adapter_params": 0,
+    "total_trainable": 12845056
+  },
+  "best_val_checkpoint_meta": {
+    "epoch": 3,
+    "train_loss": 1.0412,
+    "train_acc": 92.28,
+    "val_changed_acc": 86.84,
+    "val_semantic_acc": 85.62,
+    "val_lowlevel_acc": 88.68,
+    "val_neg_acc": 80.68,
+    "val_balanced_acc": 83.76,
+    "elapsed_min": 74.26
+  },
+  "train_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.66,
+      "train_acc": 71.1,
+      "val_changed_acc": 83.46,
+      "val_semantic_acc": 83.75,
+      "val_lowlevel_acc": 83.02,
+      "val_neg_acc": 68.18,
+      "val_balanced_acc": 75.82,
+      "elapsed_min": 38.2
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.2361,
+      "train_acc": 85.4,
+      "val_changed_acc": 87.22,
+      "val_semantic_acc": 85.0,
+      "val_lowlevel_acc": 90.57,
+      "val_neg_acc": 68.18,
+      "val_balanced_acc": 77.7,
+      "elapsed_min": 92.09
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.0412,
+      "train_acc": 92.28,
+      "val_changed_acc": 86.84,
+      "val_semantic_acc": 85.62,
+      "val_lowlevel_acc": 88.68,
+      "val_neg_acc": 80.68,
+      "val_balanced_acc": 83.76,
+      "elapsed_min": 74.26
+    }
+  ],
+  "locked_evaluation": {
+    "qwen2b_T1_LLM_LoRA_r32": {
+      "vdiff_test_all": 86.64,
+      "vdiff_test_semantic": 86.22,
+      "vdiff_test_lowlevel": 87.31,
+      "vdiff_test_per_category": {
+        "appear / disappear": 72.88,
+        "change of color (regional)": 93.75,
+        "change of color (whole image)": 93.02,
+        "change of motion": 94.74,
+        "change of noise / resolution": 100.0,
+        "change of position": 82.61,
+        "change of texture": 92.31,
+        "illumination": 68.97,
+        "ocr": 92.31,
+        "substitution and size": 83.93
+      },
+      "true_neg_spec": 97.5,
+      "indist_jitter_neg_spec": 68.33,
+      "ood_geom_webp_neg_spec": 52.5,
+      "ood_sensor_iso_neg_spec": 71.67,
+      "ood_neg_mean_spec": 62.09,
+      "balanced_acc_vs_ood_neg": 74.37,
+      "ood_geom_webp_changed_acc": 84.52,
+      "subtlebench_all_400_acc": 59.0,
+      "subtlebench_all_400_ci95": [
+        54.25,
+        63.51
+      ],
+      "subtlebench_per_domain": {
+        "aerial": 65.67,
+        "industrial": 65.85,
+        "natural": 60.93,
+        "synthetic": 46.0
+      },
+      "mean_latency_ms": 1246.9
+    }
+  },
+  "total_wall_minutes": 10.47
+}

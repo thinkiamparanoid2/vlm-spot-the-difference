@@ -1,0 +1,79 @@
+{
+  "exp_name": "qwen8b_B0_aligned",
+  "family": "qwen3vl",
+  "arch": "frozen_b0",
+  "locked_evaluation": {
+    "qwen8b_B0_aligned": {
+      "vdiff_test_all": 53.24,
+      "vdiff_test_semantic": 73.72,
+      "vdiff_test_lowlevel": 20.81,
+      "vdiff_test_per_category": {
+        "appear / disappear": 55.93,
+        "change of color (regional)": 89.58,
+        "change of color (whole image)": 16.28,
+        "change of motion": 94.74,
+        "change of noise / resolution": 9.09,
+        "change of position": 60.87,
+        "change of texture": 5.77,
+        "illumination": 46.55,
+        "ocr": 69.23,
+        "substitution and size": 80.36
+      },
+      "true_neg_spec": 93.33,
+      "indist_jitter_neg_spec": 87.5,
+      "ood_geom_webp_neg_spec": 85.83,
+      "ood_sensor_iso_neg_spec": 92.5,
+      "ood_neg_mean_spec": 89.16,
+      "balanced_acc_vs_ood_neg": 71.2,
+      "ood_geom_webp_changed_acc": 67.86,
+      "subtlebench_all_400_acc": 59.0,
+      "subtlebench_all_400_ci95": [
+        54.25,
+        63.75
+      ],
+      "subtlebench_per_domain": {
+        "aerial": 61.19,
+        "industrial": 63.41,
+        "natural": 68.21,
+        "synthetic": 40.0
+      },
+      "mean_latency_ms": 932.3
+    },
+    "qwen8b_B0_aligned_Plus_EarlyROI": {
+      "vdiff_test_all": 55.8,
+      "vdiff_test_semantic": 77.56,
+      "vdiff_test_lowlevel": 21.32,
+      "vdiff_test_per_category": {
+        "appear / disappear": 54.24,
+        "change of color (regional)": 89.58,
+        "change of color (whole image)": 13.95,
+        "change of motion": 94.74,
+        "change of noise / resolution": 9.09,
+        "change of position": 67.39,
+        "change of texture": 7.69,
+        "illumination": 48.28,
+        "ocr": 76.92,
+        "substitution and size": 89.29
+      },
+      "true_neg_spec": 93.33,
+      "indist_jitter_neg_spec": 87.5,
+      "ood_geom_webp_neg_spec": 85.83,
+      "ood_sensor_iso_neg_spec": 97.5,
+      "ood_neg_mean_spec": 91.66,
+      "balanced_acc_vs_ood_neg": 73.73,
+      "ood_geom_webp_changed_acc": 70.24,
+      "subtlebench_all_400_acc": 64.5,
+      "subtlebench_all_400_ci95": [
+        60.0,
+        69.25
+      ],
+      "subtlebench_per_domain": {
+        "aerial": 59.7,
+        "industrial": 62.2,
+        "natural": 67.55,
+        "synthetic": 65.0
+      },
+      "mean_latency_ms": 1036.2
+    }
+  }
+}

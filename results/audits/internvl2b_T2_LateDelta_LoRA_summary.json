@@ -1,0 +1,104 @@
+{
+  "exp_name": "internvl2b_T2_LateDelta_LoRA",
+  "family": "internvl",
+  "arch": "late_delta",
+  "split_version": "v2_perceptual_scene_disjoint",
+  "param_counts": {
+    "lora_params": 6422528,
+    "adapter_params": 5130956,
+    "total_trainable": 11553484
+  },
+  "best_val_checkpoint_meta": {
+    "epoch": 3,
+    "train_loss": 1.046,
+    "train_acc": 91.82,
+    "val_changed_acc": 82.71,
+    "val_semantic_acc": 81.25,
+    "val_lowlevel_acc": 84.91,
+    "val_neg_acc": 81.82,
+    "val_balanced_acc": 82.26,
+    "elapsed_min": 13.85,
+    "gate_local_tanh": 0.24213,
+    "gate_global_tanh": 0.23817
+  },
+  "train_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.6526,
+      "train_acc": 68.12,
+      "val_changed_acc": 85.34,
+      "val_semantic_acc": 84.38,
+      "val_lowlevel_acc": 86.79,
+      "val_neg_acc": 62.5,
+      "val_balanced_acc": 73.92,
+      "elapsed_min": 14.4,
+      "gate_local_tanh": 0.24278,
+      "gate_global_tanh": 0.24068
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.1974,
+      "train_acc": 85.55,
+      "val_changed_acc": 81.2,
+      "val_semantic_acc": 79.38,
+      "val_lowlevel_acc": 83.96,
+      "val_neg_acc": 73.86,
+      "val_balanced_acc": 77.53,
+      "elapsed_min": 14.85,
+      "gate_local_tanh": 0.24217,
+      "gate_global_tanh": 0.23827
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.046,
+      "train_acc": 91.82,
+      "val_changed_acc": 82.71,
+      "val_semantic_acc": 81.25,
+      "val_lowlevel_acc": 84.91,
+      "val_neg_acc": 81.82,
+      "val_balanced_acc": 82.26,
+      "elapsed_min": 13.85,
+      "gate_local_tanh": 0.24213,
+      "gate_global_tanh": 0.23817
+    }
+  ],
+  "locked_evaluation": {
+    "internvl2b_T2_LateDelta_LoRA": {
+      "vdiff_test_all": 82.71,
+      "vdiff_test_semantic": 80.45,
+      "vdiff_test_lowlevel": 86.29,
+      "vdiff_test_per_category": {
+        "appear / disappear": 69.49,
+        "change of color (regional)": 93.75,
+        "change of color (whole image)": 90.7,
+        "change of motion": 97.37,
+        "change of noise / resolution": 100.0,
+        "change of position": 60.87,
+        "change of texture": 90.38,
+        "illumination": 68.97,
+        "ocr": 83.08,
+        "substitution and size": 82.14
+      },
+      "true_neg_spec": 100.0,
+      "indist_jitter_neg_spec": 60.83,
+      "ood_geom_webp_neg_spec": 65.0,
+      "ood_sensor_iso_neg_spec": 80.83,
+      "ood_neg_mean_spec": 72.91,
+      "balanced_acc_vs_ood_neg": 77.81,
+      "ood_geom_webp_changed_acc": 82.14,
+      "subtlebench_all_400_acc": 59.75,
+      "subtlebench_all_400_ci95": [
+        54.75,
+        64.5
+      ],
+      "subtlebench_per_domain": {
+        "aerial": 77.61,
+        "industrial": 73.17,
+        "natural": 58.94,
+        "synthetic": 38.0
+      },
+      "mean_latency_ms": 219.0
+    }
+  },
+  "total_wall_minutes": 52.92
+}

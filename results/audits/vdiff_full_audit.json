@@ -1,0 +1,39 @@
+{
+  "total_questions": 1756,
+  "distinct_image_pairs": 1543,
+  "category_counts": {
+    "appear / disappear": 201,
+    "change of position": 158,
+    "change of motion": 138,
+    "change of texture": 177,
+    "change of noise / resolution": 150,
+    "change of color (whole image)": 147,
+    "change of color (regional)": 170,
+    "substitution and size": 199,
+    "ocr": 221,
+    "illumination": 195
+  },
+  "ground_truth_distribution": {
+    "A": 428,
+    "B": 448,
+    "C": 450,
+    "D": 430
+  },
+  "no_diff_option_distribution": {
+    "A": 442,
+    "B": 422,
+    "C": 449,
+    "D": 443
+  },
+  "size_mismatches_between_A_and_B": 324,
+  "width_min_median_max": [
+    224,
+    1024.0,
+    4272
+  ],
+  "height_min_median_max": [
+    224,
+    1024.0,
+    4032
+  ]
+}

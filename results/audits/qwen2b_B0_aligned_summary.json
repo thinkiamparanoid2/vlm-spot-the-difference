@@ -1,0 +1,43 @@
+{
+  "exp_name": "qwen2b_B0_aligned",
+  "family": "qwen3vl",
+  "arch": "frozen_b0",
+  "locked_evaluation": {
+    "qwen2b_B0_aligned": {
+      "vdiff_test_all": 44.79,
+      "vdiff_test_semantic": 60.9,
+      "vdiff_test_lowlevel": 19.29,
+      "vdiff_test_per_category": {
+        "appear / disappear": 42.37,
+        "change of color (regional)": 79.17,
+        "change of color (whole image)": 18.6,
+        "change of motion": 81.58,
+        "change of noise / resolution": 22.73,
+        "change of position": 47.83,
+        "change of texture": 7.69,
+        "illumination": 27.59,
+        "ocr": 58.46,
+        "substitution and size": 64.29
+      },
+      "true_neg_spec": 65.83,
+      "indist_jitter_neg_spec": 58.33,
+      "ood_geom_webp_neg_spec": 38.33,
+      "ood_sensor_iso_neg_spec": 61.67,
+      "ood_neg_mean_spec": 50.0,
+      "balanced_acc_vs_ood_neg": 47.39,
+      "ood_geom_webp_changed_acc": 59.52,
+      "subtlebench_all_400_acc": 50.0,
+      "subtlebench_all_400_ci95": [
+        45.25,
+        55.0
+      ],
+      "subtlebench_per_domain": {
+        "aerial": 53.73,
+        "industrial": 57.32,
+        "natural": 59.6,
+        "synthetic": 27.0
+      },
+      "mean_latency_ms": 582.6
+    }
+  }
+}

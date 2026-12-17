@@ -1,0 +1,140 @@
+{
+  "exp_name": "internvl2b_T3_EarlyBypass_LoRA",
+  "family": "internvl",
+  "arch": "early_bypass",
+  "split_version": "v2_perceptual_scene_disjoint",
+  "param_counts": {
+    "lora_params": 6422528,
+    "adapter_params": 5128962,
+    "total_trainable": 11551490
+  },
+  "best_val_checkpoint_meta": {
+    "epoch": 3,
+    "train_loss": 0.9769,
+    "train_acc": 95.18,
+    "val_changed_acc": 86.09,
+    "val_semantic_acc": 83.12,
+    "val_lowlevel_acc": 90.57,
+    "val_neg_acc": 94.32,
+    "val_balanced_acc": 90.2,
+    "elapsed_min": 13.18,
+    "gate_local_tanh": 0.24143,
+    "gate_global_tanh": 0.25559
+  },
+  "train_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.6037,
+      "train_acc": 69.34,
+      "val_changed_acc": 84.96,
+      "val_semantic_acc": 81.25,
+      "val_lowlevel_acc": 90.57,
+      "val_neg_acc": 73.86,
+      "val_balanced_acc": 79.41,
+      "elapsed_min": 13.23,
+      "gate_local_tanh": 0.2422,
+      "gate_global_tanh": 0.25499
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.1143,
+      "train_acc": 90.14,
+      "val_changed_acc": 85.34,
+      "val_semantic_acc": 81.25,
+      "val_lowlevel_acc": 91.51,
+      "val_neg_acc": 88.64,
+      "val_balanced_acc": 86.99,
+      "elapsed_min": 13.23,
+      "gate_local_tanh": 0.24135,
+      "gate_global_tanh": 0.25572
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.9769,
+      "train_acc": 95.18,
+      "val_changed_acc": 86.09,
+      "val_semantic_acc": 83.12,
+      "val_lowlevel_acc": 90.57,
+      "val_neg_acc": 94.32,
+      "val_balanced_acc": 90.2,
+      "elapsed_min": 13.18,
+      "gate_local_tanh": 0.24143,
+      "gate_global_tanh": 0.25559
+    }
+  ],
+  "locked_evaluation": {
+    "internvl2b_T3_EarlyBypass_LoRA": {
+      "vdiff_test_all": 83.69,
+      "vdiff_test_semantic": 77.56,
+      "vdiff_test_lowlevel": 93.4,
+      "vdiff_test_per_category": {
+        "appear / disappear": 62.71,
+        "change of color (regional)": 89.58,
+        "change of color (whole image)": 97.67,
+        "change of motion": 97.37,
+        "change of noise / resolution": 97.73,
+        "change of position": 58.7,
+        "change of texture": 90.38,
+        "illumination": 89.66,
+        "ocr": 83.08,
+        "substitution and size": 78.57
+      },
+      "true_neg_spec": 100.0,
+      "indist_jitter_neg_spec": 94.17,
+      "ood_geom_webp_neg_spec": 90.83,
+      "ood_sensor_iso_neg_spec": 100.0,
+      "ood_neg_mean_spec": 95.41,
+      "balanced_acc_vs_ood_neg": 89.55,
+      "ood_geom_webp_changed_acc": 85.71,
+      "subtlebench_all_400_acc": 57.5,
+      "subtlebench_all_400_ci95": [
+        52.25,
+        62.25
+      ],
+      "subtlebench_per_domain": {
+        "aerial": 58.21,
+        "industrial": 71.95,
+        "natural": 57.62,
+        "synthetic": 45.0
+      },
+      "mean_latency_ms": 219.3
+    },
+    "internvl2b_T3_EarlyBypass_LoRA_Plus_EarlyROI": {
+      "vdiff_test_all": 85.27,
+      "vdiff_test_semantic": 80.13,
+      "vdiff_test_lowlevel": 93.4,
+      "vdiff_test_per_category": {
+        "appear / disappear": 71.19,
+        "change of color (regional)": 89.58,
+        "change of color (whole image)": 97.67,
+        "change of motion": 97.37,
+        "change of noise / resolution": 97.73,
+        "change of position": 60.87,
+        "change of texture": 90.38,
+        "illumination": 89.66,
+        "ocr": 89.23,
+        "substitution and size": 75.0
+      },
+      "true_neg_spec": 100.0,
+      "indist_jitter_neg_spec": 93.33,
+      "ood_geom_webp_neg_spec": 89.17,
+      "ood_sensor_iso_neg_spec": 100.0,
+      "ood_neg_mean_spec": 94.59,
+      "balanced_acc_vs_ood_neg": 89.93,
+      "ood_geom_webp_changed_acc": 83.33,
+      "subtlebench_all_400_acc": 59.25,
+      "subtlebench_all_400_ci95": [
+        54.49,
+        64.0
+      ],
+      "subtlebench_per_domain": {
+        "aerial": 59.7,
+        "industrial": 73.17,
+        "natural": 57.62,
+        "synthetic": 50.0
+      },
+      "mean_latency_ms": 279.2
+    }
+  },
+  "total_wall_minutes": 59.03
+}

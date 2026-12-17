@@ -1,0 +1,31 @@
+# Virtual environments & caches
+.venv/
+.cache/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Downloaded HuggingFace model weights (~25 GB) & raw benchmark datasets (~5.3 GB)
+# Keep data/splits/vdiff_scene_disjoint_split.json tracked for exact split reproducibility.
+models/
+data/vdiff_bench/
+data/vlm_subtlebench/
+data/negative_controls/
+
+# Large PyTorch adapter checkpoints (~1.1 GB) and runtime logs
+results/checkpoints/
+results/logs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# LaTeX build artifacts & OS/editor files
+*.aux
+*.log
+*.out
+*.synctex.gz
+.DS_Store
+Thumbs.db
+.vscode/

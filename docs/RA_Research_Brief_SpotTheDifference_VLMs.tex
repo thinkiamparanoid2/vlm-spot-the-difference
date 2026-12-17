@@ -1,0 +1,175 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.45in,top=0.45in,bottom=0.45in,headheight=19pt,headsep=5pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+\definecolor{navy}{HTML}{163A5F}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{softbg}{HTML}{F4F7FA}
+\definecolor{accent}{HTML}{1B6B46}
+\definecolor{rulegray}{HTML}{CBD5E0}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=navy,
+  pdftitle={Diagnosing and Rescuing Spot-the-Difference Blindness in Vision-Language Models}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\lhead{\footnotesize\color{slate} Research Brief --- Two-Image Comparison Blindness in VLMs}
+\rhead{\footnotesize\color{slate} December 2026}
+\cfoot{\footnotesize\color{slate} Page \thepage\ of \pageref{LastPage}}
+
+\titleformat{\section}{\normalsize\bfseries\color{navy}}{{\thesection.}}{0.4em}{}[\vspace{-0.45em}\color{rulegray}\rule{\linewidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{5pt}{2.5pt}
+\titleformat{\subsection}{\small\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{3pt}{1.2pt}
+
+\setlength{\parskip}{2.2pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.15em,itemsep=1.0pt,topsep=1.2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.3em,itemsep=1.0pt,topsep=1.2pt,parsep=0pt}
+
+\begin{document}
+\fontsize{8.65pt}{10.5pt}\selectfont
+\thispagestyle{empty}
+
+% --- Header Banner ---
+\noindent\colorbox{navy}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \vspace{3.5pt}
+    {\Large\bfseries\color{white} Why Vision-Language Models Fail on Two-Image Comparison --- and How to Fix It}\\[2pt]
+    {\normalsize\color{softbg} White-Box Mechanistic Diagnosis \& End-to-End Neural Pre-Norm/Early-ViT Residual Bypass Across VLM Families}\\[2.5pt]
+    {\footnotesize\color{rulegray} Research Progress Brief for RA Review \hfill Author: Rafsan \textbar\ December 2026}
+    \vspace{2.5pt}
+  }%
+}
+
+\vspace{3.5pt}
+
+% --- 30-Second Summary Box ---
+\noindent\colorbox{softbg}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \small\textbf{\color{navy}Executive Summary (30-Second Takeaway):}
+    Modern Vision-Language Models (VLMs) struggle when comparing two nearly identical images (``spot the difference''), missing subtle object edits and collapsing below random guessing (\textbf{10.2\%--20.8\%}) on low-level shifts (color cast, illumination, blur/noise, texture). By probing internal vision layers and linear decodability across three models (\texttt{Qwen3-VL-2B}, \texttt{Qwen3-VL-8B}, \texttt{InternVL3.5-2B}) on a strict \textbf{perceptual scene-disjoint split}, we identify why: (1) localized object edits are crisp in \textbf{early vision blocks (B1--B6)} before deep self-attention blurs them, and (2) while post-merger tokens retain directional cues, causal LLM attention fails to subtract distant token sequences \emph{and} per-patch \texttt{LayerNorm} + $2\times 2$ merging attenuates differences into the camera-shake noise floor ($\text{Changed-vs-OOD AUC}: 0.750 \to 0.639$). To fix this \textbf{purely inside the neural network (zero OpenCV, zero prompt hints)}, we train a lightweight \textbf{Pre-Norm + Early-ViT Cross-Image Residual Bypass (\texttt{T3/T4})}. Across both \texttt{Qwen3-VL-2B} and \texttt{InternVL3.5-2B}, \texttt{T3} beats higher-parameter standard \texttt{LLM-LoRA} ($r{=}32$) and post-merger delta adapters (\texttt{T2}) simultaneously on \textbf{low-level accuracy (95.4\% / 93.4\%, $p{\le}1.5{\times}10^{-4}$)} and \textbf{unseen camera-shake specificity (93.3\% / 90.8\%, $p{\le}3.3{\times}10^{-6}$)} at $1.0\times$ token cost, reaching \textbf{90.4\%} overall (\texttt{T4}) and generalizing zero-shot to \texttt{VLM-SubtleBench} (\textbf{All-400}).
+  }%
+}
+
+\section{What Problem Are We Looking At?}
+A foundational capability for multimodal AI is \textbf{paired visual comparison}: given Image~A and Image~B of the same scene, identify what changed---or confirm that nothing changed. This powers manufacturing defect inspection, satellite monitoring, medical follow-up imaging, and UI/document regression testing.
+
+Yet modern open-weight VLMs (\texttt{Qwen3-VL}, \texttt{InternVL3.5}) fail severely on subtle two-image comparison. On \texttt{VDiff-Bench} (Wan et al., Sept.\ 2026; 1,756 4-way multiple-choice questions across 6 semantic and 4 low-level categories):
+\begin{itemize}
+  \item \textbf{Low-level blindness across scales:} On our held-out test split ($N{=}509$), frozen \texttt{Qwen3-VL-2B} scores \textbf{19.29\%} on low-level shifts (worse than 25\% random guessing), \texttt{InternVL3.5-2B} scores \textbf{10.15\%} (0.0\% on whole-image color and noise/resolution), and scaling $4\times$ to \texttt{Qwen3-VL-8B} leaves low-level accuracy stuck at \textbf{20.81\%} (matching published unquantized \texttt{Qwen3-VL-8B} Table~3: 8.5\% Texture, 21.8\% Whole Color).
+  \item \textbf{The False-Alarm Trap:} Because every official \texttt{VDiff-Bench} pair contains a real edit (``no difference'' is 100\% a distractor), naive heuristics like raw OpenCV pixel differencing ($|I_A - I_B|$) artificially boost changed-pair scores while hallucinating changes on unchanged or slightly camera-shaken images (crashing unseen geometric/WebP specificity to \textbf{24.17\%} and ISO sensor-noise specificity to \textbf{41.67\%}).
+\end{itemize}
+
+\section{What Questions Are We Solving --- and What Did Diagnosis Reveal?}
+We investigated two questions: \textbf{(1)} \emph{Where and why} do cross-image differences degrade inside VLM vision encoders? \textbf{(2)} Can a lightweight, \textbf{100\% neural architectural bypass} rescue subtle differences \emph{without} sacrificing specificity under unseen camera shake or relying on classical OpenCV text hints?
+
+\subsection{Three Verified Mechanistic Findings (Probes, Linear Decodability \& Native-Resolution Controls)}
+\begin{enumerate}
+  \item \textbf{Localized Edits Peak in Early-ViT (B1--B6); Deep Self-Attention Blurs Them (Not a Resolution-Cap Artifact):}
+  Forward-hook probing across all layers of \texttt{Qwen3-VL-2B} (24 blocks + DeepStack $[5,11,17]$), \texttt{Qwen3-VL-8B} (27 blocks + DeepStack $[8,16,24]$), and \texttt{InternVL3.5-2B} (24-block \texttt{InternViT-300M}, no DeepStack) shows that spatial patch concentration ($\text{Top-5\%}/\text{Mean}$ centered cosine distance) separates localized semantic edits from global shifts and 2px camera shake exclusively in \textbf{Blocks 1--6} ($\text{ROC-AUC} = 0.893 / 0.765 / 0.773$) before mid-depth self-attention smears them past layer~10 (Figure~\ref{fig:mech}). Removing the $576{\times}32{\times}32$ pixel cap entirely ($1.64\text{M}$ px native resolution on $N{=}509$ test) lifts vanilla \texttt{B0} by only $+1.97$ pts ($43.61\% \to 45.58\%$; Low-Level $22.34\%$), whereas \texttt{Early-ViT} smart zoom still adds \textbf{+5.77 pts Semantic} ($60.26\% \to 66.03\%$) at full native resolution.
+  \item \textbf{Two-Part Low-Level Bottleneck --- LLM Readout Failure + Post-Merger SNR Collapse:}
+  Training L2-regularized linear probes at four internal ViT stages on scene-disjoint \texttt{train} features (evaluated on held-out \texttt{test}, Figure~\ref{fig:neural}a) uncovers a nuanced two-part mechanism. First, \texttt{Post-Merger} tokens still retain \textbf{86.29\%} 4-way low-level linear decodability (down from \textbf{91.88\%} at Pre-Norm \texttt{PatchEmbed} / \texttt{Block~3}), proving frozen \texttt{B0}'s 19.29\% collapse stems initially from causal LLM self-attention failing to subtract separate image token sequences. Second, however, across 24 per-patch \texttt{LayerNorm}s and $2\times 2$ spatial merging (\texttt{PatchMerger} / \texttt{PixelShuffle}), low-level deltas attenuate \emph{below} the camera-nuisance floor, collapsing \textbf{Changed vs.\ Unseen OOD Shake} linear probe AUC from \textbf{0.7496 (\texttt{Block~3}) to 0.6391 (\texttt{Post-Merger})}. Thus, fine-tuning only after the merger (\texttt{T1/T2}) forces the model to amplify noise, causing severe false alarms on camera-shaken unchanged pairs.
+  \item \textbf{Why Training-Free Classical Text Hints Are Not Enough:}
+  We first tested training-free rescues: pure-visual \texttt{Early-ViT} zoom ($+4.72$ pts test), pure-visual $5\times$ amplified diff cards ($+17.26$ pts low-level), and \texttt{DeltaGate} ($70.73\%$ test, combining zoom with verbalized pre-encoder pixel statistics). However, our \textbf{zero-image ablation} (\texttt{B\_sensor\_text\_only}: passing \emph{only} the classical pixel-stats text note + MCQ options, \textbf{0 images}) scored \textbf{76.65\%} on low-level MCQs (with \textbf{3.3\%--4.2\%} OOD specificity), proving verbalized classical stats bypass visual perception on MCQs. This directly motivated our \textbf{purely neural} solution below.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \vspace{-3pt}
+  \includegraphics[width=0.86\linewidth,height=2.12in,keepaspectratio]{F:/vlm-spot-the-difference/results/figures/fig1_cross_arch_mechanistic.png}
+  \vspace{-5pt}
+  \caption{\footnotesize\textbf{Cross-Architecture Vision-Encoder Probing (\texttt{Qwen3-VL-2B}, \texttt{8B}, \texttt{InternVL3.5-2B}).} \emph{Left:} Token-centered cosine distance shows low-level shifts (red) attenuate below benign 2px camera shake (dashed gray) at the $2\times 2$ projector. \emph{Right:} Spatial concentration ($\text{Top-5\%}/\text{Mean}$) isolates localized semantic edits exclusively in \textbf{Early-ViT B1--B6} before mid-depth self-attention crossover.}
+  \label{fig:mech}
+\end{figure}
+
+\section{Our Neural Architecture (\texttt{EarlyPreNormBypass}) \& Strict Anti-Leakage Protocol}
+Even though \texttt{Qwen3-VL} includes single-image \texttt{DeepStack} taps ($[5,11,17]$), each image is normalized independently via \texttt{LayerNorm} before cross-image comparison and lacks a Stage-0 pre-norm tap (while \texttt{InternVL3.5} has no \texttt{DeepStack} at all). Keeping the pretrained ViT \textbf{100\% frozen}, we compare four strictly controlled regimes (\textbf{100\% FP32 master weights, zero OpenCV, zero prompt hints}):
+\begin{itemize}
+  \item \textbf{\texttt{T1\_LLM\_LoRA} ($r{=}32$, $12.85\text{M}$ params --- Over-Parameterized Baseline):} Standard LoRA on all LLM attention projections ($q,k,v,o$) over default post-merger tokens. Deliberately given \textbf{$+1.30\text{M}$ more trainable parameters} ($2\times$ LLM rank) than \texttt{T2/T3} so our gains cannot come from parameter count.
+  \item \textbf{\texttt{T2\_LateDelta + LoRA} ($r{=}16$, $11.55\text{M}$ params --- Post-Merger Subtraction Control):} Computes explicit aligned token differences $(E_B - E_A, |E_B - E_A|)$ and detached symmetric-RMS-scaled global moment deltas \emph{after} \texttt{PatchMerger}/\texttt{PixelShuffle}, projected via zero-init gated MLPs into $(E_A, E_B)$ alongside $r{=}16$ LLM LoRA.
+  \item \textbf{\texttt{T3\_EarlyBypass + LoRA} ($r{=}16$, $11.55\text{M}$ params --- Ours, Single-Pass $1.0\times$ Tokens):} Hooks \textbf{Stage-0 Pre-Norm \texttt{PatchEmbed}} (linear RGB conv before \emph{any} \texttt{LayerNorm}, capturing cell mean diff, abs diff, within-$2\times 2$-cell sub-patch std diff for high-frequency texture/noise, and un-LayerNormed global mean/std/HF shifts) plus \textbf{Early-ViT Blocks 2 \& 5} (crisp localized semantic deltas) \emph{inside} the single ViT forward pass, injecting a zero-init gated residual $\pm 0.5\delta$ onto $(E_A, E_B)$.
+  \item \textbf{\texttt{T4: T3 + Early-ViT Smart Zoom} ($11.55\text{M}$ params --- Ours + Sub-Patch Zoom):} Uses the exact trained \texttt{T3} checkpoint without retraining, appending \texttt{train}-calibrated \texttt{Early-ViT (B1--B6)} zoomed crops only when localized concentration clears the jitter threshold.
+\end{itemize}
+
+\textbf{Strict Anti-Shortcut Experimental Design:}
+\textbf{(1) Perceptual Scene-Disjoint Split:} Union-Find over both raw SHA-1 bytes and $16{\times}16$ RGB thumbnails ($\text{MAE} < 9.0/255$) merged 72 re-encoded OmniDiff/CCTV near-duplicates into 1,007 disjoint clusters (\texttt{train}=981, \texttt{val}=266, \texttt{test}=509; verified $0$ shared base scenes).
+\textbf{(2) Anti-Shortcut Training:} Each training epoch mixes 25\% ``no difference'' negatives (matching 1-of-4 MCQ prior) and applies symmetric bilateral shift/JPEG equally to changed and unchanged pairs across Image~A, B, or both.
+\textbf{(3) Unseen OOD \& Cross-Dataset Evaluation:} Locked \texttt{val}-selected checkpoints are tested \emph{once} on \texttt{test} ($N{=}509$), in-distribution controls (\texttt{TN}, \texttt{2px Jitter}), \textbf{two unseen symmetric OOD camera-shake suites} (\texttt{OOD Geom+WebP}: $\pm 0.35^\circ$ roll + $0.2\%$ zoom + WebP $q{=}84$; \texttt{OOD ISO}: gamma + AWB + Gaussian sensor noise $\sigma{=}2.2$), \texttt{OOD Changed} ($N{=}84$), and \textbf{zero-shot \texttt{VLM-SubtleBench} (All-400 real-world industrial/aerial/natural/synthetic pairs)}.
+
+\section{Results, Cross-Architecture Comparison, and Honest Tradeoffs}
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{3.0pt}
+\vspace{-3pt}
+\caption{\footnotesize\textbf{Locked Perceptual Scene-Disjoint Evaluation Across VLM Families \& Scales (Zero OpenCV / Zero Text Hints in All Rows Shown).} \texttt{BalOOD} $= 0.5\times(\text{VDiff Test} + \text{Mean OOD Neg})$. Exact two-sided paired McNemar tests verify all key gains (25,173 audited rows).}
+\vspace{1pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrrrrr@{}}
+\toprule
+\textbf{Model Family} & \textbf{Architecture} & \textbf{Params} & \textbf{Test (509)} & \textbf{Sem (312)} & \textbf{Low (197)} & \textbf{Illum} & \textbf{TN} & \textbf{2px Jit} & \textbf{OOD Geom} & \textbf{OOD ISO} & \textbf{BalOOD} & \textbf{Subtle-400} \\
+\midrule
+\textbf{Qwen3-VL-2B} & \texttt{B0\_aligned} (Frozen) & 0 & 44.79\% & 60.90\% & 19.29\% & 27.59\% & 65.83\% & 58.33\% & 38.33\% & 61.67\% & 47.39\% & 50.00\% \\
+\emph{(24-blk ViT + } & \texttt{T1\_LLM\_LoRA} ($r{=}32$) & 12.85M & 86.64\% & 86.22\% & 87.31\% & 68.97\% & 97.50\% & 68.33\% & \color{red!70!black}52.50\% & 71.67\% & 74.37\% & \textbf{59.00\%} \\
+\emph{DeepStack)} & \texttt{T2\_LateDelta+LoRA} ($r{=}16$) & 11.55M & 83.30\% & 80.77\% & 87.31\% & 75.86\% & 100.0\% & 68.33\% & \color{red!70!black}57.50\% & 72.50\% & 74.15\% & 55.25\% \\
+ & \textbf{\texttt{T3\_EarlyBypass} (Ours, $1\times$)} & \textbf{11.55M} & \textbf{88.02\%} & 83.33\% & \textbf{95.43\%} & \textbf{91.38\%} & \textbf{100.0\%} & \textbf{98.33\%} & \textbf{93.33\%} & \textbf{81.67\%} & \textbf{87.76\%} & 55.75\% \\
+ & \textbf{\texttt{T4: T3 + Early-ViT Zoom}} & \textbf{11.55M} & \textbf{90.37\%} & \textbf{87.50\%} & 94.92\% & \textbf{91.38\%} & \textbf{100.0\%} & \textbf{98.33\%} & 90.83\% & 80.83\% & \textbf{88.10\%} & 58.00\% \\
+\midrule
+\textbf{InternVL3.5-2B} & \texttt{B0\_aligned} (Frozen) & 0 & 41.45\% & 61.22\% & 10.15\% & 29.31\% & 83.33\% & 65.83\% & 59.17\% & 83.33\% & 56.35\% & 55.50\% \\
+\emph{(InternViT-300M,} & \texttt{T1\_LLM\_LoRA} ($r{=}32$) & 12.85M & 82.91\% & \textbf{82.05\%} & 84.26\% & 74.14\% & 100.0\% & 60.83\% & \color{red!70!black}64.17\% & 85.00\% & 78.75\% & \textbf{61.50\%} \\
+\emph{No DeepStack)} & \texttt{T2\_LateDelta+LoRA} ($r{=}16$) & 11.55M & 82.71\% & 80.45\% & 86.29\% & 68.97\% & 100.0\% & 60.83\% & \color{red!70!black}65.00\% & 80.83\% & 77.81\% & 59.75\% \\
+ & \textbf{\texttt{T3\_EarlyBypass} (Ours, $1\times$)} & \textbf{11.55M} & \textbf{83.69\%} & 77.56\% & \textbf{93.40\%} & \textbf{89.66\%} & \textbf{100.0\%} & \textbf{94.17\%} & \textbf{90.83\%} & \textbf{100.0\%} & \textbf{89.55\%} & 57.50\% \\
+ & \textbf{\texttt{T4: T3 + Early-ViT Zoom}} & \textbf{11.55M} & \textbf{85.27\%} & 80.13\% & \textbf{93.40\%} & \textbf{89.66\%} & \textbf{100.0\%} & 93.33\% & 89.17\% & \textbf{100.0\%} & \textbf{89.93\%} & 59.25\% \\
+\midrule
+\textbf{Qwen3-VL-8B} & \texttt{B0\_aligned} (Frozen 8B) & 0 & 53.24\% & 73.72\% & \color{red!70!black}20.81\% & 46.55\% & 93.33\% & 87.50\% & 85.83\% & 92.50\% & 71.20\% & 59.00\% \\
+\emph{(bf16 ViT + NF4)} & \textbf{\texttt{B0 + Early-ViT Zoom}} & \textbf{0} & \textbf{55.80\%} & \textbf{77.56\%} & 21.32\% & 48.28\% & 93.33\% & 87.50\% & 85.83\% & \textbf{97.50\%} & \textbf{73.73\%} & \textbf{64.50\%} \\
+\bottomrule
+\end{tabular}%
+}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \vspace{-6pt}
+  \includegraphics[width=0.96\linewidth,height=3.35in,keepaspectratio]{F:/vlm-spot-the-difference/results/figures/fig4_neural_ablation_ladder.png}
+  \vspace{-6pt}
+  \caption{\footnotesize\textbf{Linear Decodability \& Two-Family Neural Ablation Results.} \emph{(a)} Changed-vs-OOD linear probe AUC peaks at Early-ViT Block~3 (0.750) and drops post-merger (0.639). \emph{(b)} \texttt{EarlyBypass} (\texttt{T3/T4}, green) dominates the upper-right sensitivity/OOD-specificity Pareto frontier across both VLM families. \emph{(c, d)} \texttt{T3} significantly outperforms both $r{=}32$ \texttt{T1} and parameter-matched \texttt{T2} on Low-Level accuracy and unseen OOD camera-shake specificity.}
+  \label{fig:neural}
+\end{figure}
+\vspace{-5pt}
+
+\subsection{Key Statistical Takeaways, Exact Measured Latency, and Honest Tradeoffs}
+\begin{itemize}
+  \item \textbf{\texttt{T3} Beats Both Over-Parameterized \texttt{T1} and Parameter-Matched \texttt{T2}:} On \textbf{Low-Level} edits, \texttt{T3} jumps \textbf{87.31\%$\to$95.43\%} ($p{=}1.45{\times}10^{-4}$ vs.\ \texttt{T1} on Qwen2B; 100\% Whole Color, 100\% Noise/Res, 91.38\% Illumination) and \textbf{84.26\%$\to$93.40\%} ($p{=}4.01{\times}10^{-5}$ vs.\ \texttt{T1}, $p{=}5.19{\times}10^{-4}$ vs.\ \texttt{T2} on InternVL2B). Simultaneously, on \textbf{Unseen Geometric+WebP OOD Shake}, \texttt{T3} surges \textbf{52.50\%$\to$93.33\%} ($p{=}4.62{\times}10^{-14}$ Qwen2B) and \textbf{64.17\%$\to$90.83\%} ($p{=}3.31{\times}10^{-6}$ InternVL2B; \textbf{100.0\%} on OOD ISO, $p{=}7.63{\times}10^{-6}$), lifting Balanced Changed-vs-OOD accuracy by \textbf{+13.39 / +10.80 pts} over \texttt{T1} and \textbf{+13.61 / +11.74 pts} over \texttt{T2}. Under matched setup, our 2B \texttt{T3/T4} models ($88.02\%/90.37\%$) outperform frozen 8B ($53.24\%$) by $+34.8\text{--}37.1$ pts.
+  \item \textbf{Zero-Shot Cross-Benchmark Generalization (\texttt{VLM-SubtleBench All-400}):} Pure-visual \texttt{Early-ViT} zoom improves \texttt{All-400} zero-shot accuracy on both frozen 2B ($48.50\%\to 52.75\%$, $p{=}0.0213$) and frozen 8B (\textbf{59.00\%$\to$64.50\%}, $+29/{-}7$, $\mathbf{p{=}0.00031}$), while neural \texttt{T4} lifts Qwen2B from \textbf{50.00\%$\to$58.00\%} ($p{=}0.0117$).
+  \item \textbf{Honest Tradeoff (\texttt{T1} $r{=}32$ vs.\ \texttt{T3} $r{=}16$ vs.\ \texttt{T4} on Raw Semantic \& \texttt{SubtleBench}):} At $1\times$ tokens, \texttt{T3} trails $r{=}32$ \texttt{T1} slightly on raw semantic/SubtleBench scores (SubtleBench has $0/400$ ``no difference'' options) for two verified reasons: (1) \texttt{T1}'s intentional $2\times$ LLM LoRA rank advantage ($12.85\text{M}$ vs.\ $6.42\text{M}$ LLM params, confirmed by \texttt{T2} dropping identically to $80.77\%/80.45\%$ Semantic and $55.25\%/59.75\%$ SubtleBench), and (2) \texttt{T3}'s conservative abstention on tiny sub-patch \texttt{VDiff} objects (14 vs.\ 8 \texttt{no\_diff} semantic misses on Qwen2B). Adding \texttt{Early-ViT} zoom in \textbf{\texttt{T4}} resolves sub-patch resolution ($14\to 4$ misses), pushing Qwen2B to \textbf{90.37\% overall ($p{=}0.0204$ vs.\ \texttt{T1})} and \textbf{87.50\% Semantic} while preserving 90.83\% OOD Geom specificity.
+  \item \textbf{Exact Measured Latency (Zero Estimates):} Single-pass \texttt{T3} hooks inside \texttt{get\_image\_features} at $1.0\times$ tokens, adding \textbf{$<1$\,ms over \texttt{T2}} ($414.8$ vs.\ $414.6$\,ms on Qwen2B; $219.3$ vs.\ $219.0$\,ms on InternVL2B, $+5.2\%$ over $208.5$\,ms \texttt{B0}). In \texttt{T4}, VLM forward latency is $460.9$\,ms (Qwen2B, 45.0\% ROI fire rate) and $279.2$\,ms (InternVL2B, 43.6\% fire rate); our unmerged evaluation script ran an extra standalone \texttt{probe\_pair} pass ($+248.1$\,ms CUDA-synced mean on Qwen2B), which can be shared directly from \texttt{T3}'s existing early-ViT hooks. Neural \texttt{T1--T4} training is verified at 2B across two model families (turnkey Colab \texttt{A100} full-\texttt{bf16} 8B trainer included in repo).
+\end{itemize}
+
+\end{document}
